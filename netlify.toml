@@ -1,0 +1,4 @@
+# Laravel's Vite plugin writes compiled assets to public/build, not dist.
+[build]
+  command = "npm run build"
+  publish = "public/build"
