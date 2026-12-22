@@ -25,6 +25,14 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
+      - name: Verify Composer dependencies
+        run: |
+          test -s vendor/autoload.php
+          test -s vendor/composer/autoload_real.php
+          test -s vendor/laravel/framework/src/Illuminate/Contracts/Foundation/Application.php
+
+          php -r "require 'vendor/autoload.php'; if (!interface_exists('Illuminate\Contracts\Foundation\Application')) { exit(1); } echo 'Composer Laravel berhasil diverifikasi.';"
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
