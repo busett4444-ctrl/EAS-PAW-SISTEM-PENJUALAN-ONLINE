@@ -106,6 +106,8 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
+          timeout: 180000
+          log-level: verbose
           local-dir: ./
           server-dir: /htdocs/
           exclude: |
