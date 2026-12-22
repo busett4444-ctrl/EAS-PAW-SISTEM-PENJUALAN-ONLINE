@@ -33,6 +33,15 @@ jobs:
 
           php -r "require 'vendor/autoload.php'; if (!interface_exists('Illuminate\Contracts\Foundation\Application')) { exit(1); } echo 'Composer Laravel berhasil diverifikasi.';"
 
+      - name: Check empty Composer files
+        run: |
+          find vendor -type f -empty -print
+          if find vendor -type f -empty | grep -q .; then
+            echo "Ditemukan file Composer kosong."
+            exit 1
+          fi
+          echo "Semua file Composer memiliki isi."
+          
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
