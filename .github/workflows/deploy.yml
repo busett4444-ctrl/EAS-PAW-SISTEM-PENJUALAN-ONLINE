@@ -98,27 +98,20 @@ jobs:
           mkdir -p storage/logs
           mkdir -p bootstrap/cache
 
-      - name: Deploy to InfinityFree
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Create deployment ZIP
+        run: |
+          zip -r laravel-deployment.zip . \
+            -x ".git/*" \
+            -x ".github/*" \
+            -x "node_modules/*" \
+            -x "tests/*" \
+            -x ".env.example" \
+            -x "phpunit.xml" \
+            -x "laravel-deployment.zip"
+
+      - name: Upload deployment ZIP
+        uses: actions/upload-artifact@v4
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          port: 21
-          timeout: 180000
-          log-level: verbose
-          local-dir: ./
-          server-dir: /htdocs/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/node_modules/**
-            **/tests/**
-            **/.env.example
-            **/phpunit.xml
-            **/netlify.toml
-            **/postman_collection.json
-            **/AGENTS.md
-            **/CLAUDE.md
+          name: laravel-deployment
+          path: laravel-deployment.zip
+          retention-days: 7
